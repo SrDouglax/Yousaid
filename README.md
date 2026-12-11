@@ -2,10 +2,6 @@
 
 Ask anything about the videos of a YouTube channel and get the answer with the exact minute it was said.
 
-![Yousaid demo](docs/media/demo.gif)
-
-The full walkthrough, 108 seconds.
-
 https://github.com/user-attachments/assets/798374d9-b0f1-4e13-b7d4-1577b8c11994
 
 Yousaid turns the captions of a channel into a search base that understands meaning. You pick a channel and ask a question in plain language. The answer comes with citations that open the video at the moment the subject was spoken. You can also explore the whole channel as a 3D map and see statistics about what is said the most and when.
