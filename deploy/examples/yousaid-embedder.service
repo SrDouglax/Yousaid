@@ -1,0 +1,17 @@
+# Serviço de usuário do py-embedder (bge-m3, reranker, Whisper, UMAP) na porta 8000
+# Instalar com
+#   mkdir -p ~/.config/systemd/user && cp deploy/examples/*.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now yousaid-embedder
+# Ajuste WorkingDirectory e ExecStart se o projeto não estiver em ~/yousaid
+[Unit]
+Description=yousaid py-embedder
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/yousaid
+ExecStart=%h/yousaid/py-embedder/.venv/bin/python py-embedder/server.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

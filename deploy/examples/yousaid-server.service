@@ -1,0 +1,17 @@
+# Serviço de usuário da API e do site (Fastify). Em HOST=127.0.0.1 só um túnel local alcança a porta.
+# Troque <VERSAO_DO_NODE> pela versão instalada, por exemplo a que `node -v` mostra no seu usuário.
+[Unit]
+Description=yousaid API e site
+After=yousaid-embedder.service
+Wants=yousaid-embedder.service
+
+[Service]
+WorkingDirectory=%h/yousaid
+Environment=PATH=%h/.nvm/versions/node/<VERSAO_DO_NODE>/bin:/usr/bin:/bin
+Environment=HOST=127.0.0.1
+ExecStart=%h/.nvm/versions/node/<VERSAO_DO_NODE>/bin/pnpm server
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

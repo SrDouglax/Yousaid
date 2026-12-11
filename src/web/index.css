@@ -1,0 +1,183 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-canvas: #09090b;
+  --color-surface: #111113;
+  --color-raised: #18181b;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.13);
+  --color-fg: #fafafa;
+  --color-fg-2: #a1a1aa;
+  --color-fg-3: #71717a;
+  --color-fg-4: #52525b;
+  --color-accent: #ff4d4f;
+  --color-ok: #3ecf8e;
+  --color-warn: #f5a524;
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  /* clip (não hidden): corta o que vaza para o lado sem criar rolagem nem quebrar o sticky */
+  html { color-scheme: dark; overflow-x: clip; }
+  body {
+    @apply bg-canvas text-fg font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection { background: rgb(255 77 79 / 0.3); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.12) transparent; }
+}
+
+@layer components {
+  /* Rótulos dos temas no espaço 3D (CSS2DRenderer) */
+  .topic-label {
+    @apply pointer-events-none max-w-48 text-center text-[11px] leading-tight font-medium whitespace-nowrap;
+    text-shadow: 0 0 6px rgb(9 9 11 / 0.95), 0 0 2px rgb(9 9 11 / 0.95);
+    transition: opacity 0.25s ease-out;
+  }
+  .search-cloud-label {
+    @apply pointer-events-none rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-accent ring-1 ring-accent/30 backdrop-blur-sm;
+    animation: topic-label-in 0.4s ease-out both;
+  }
+  /* Slider no estilo da interface: trilho fino e pino pequeno, sem o visual nativo do navegador */
+  .slider {
+    @apply h-4 w-full cursor-pointer appearance-none bg-transparent;
+  }
+  .slider::-webkit-slider-runnable-track {
+    @apply h-1 rounded-full bg-white/[0.1];
+  }
+  .slider::-moz-range-track {
+    @apply h-1 rounded-full bg-white/[0.1];
+  }
+  .slider::-webkit-slider-thumb {
+    @apply -mt-1 size-3 appearance-none rounded-full bg-fg shadow ring-2 ring-surface;
+  }
+  .slider::-moz-range-thumb {
+    @apply size-3 rounded-full border-0 bg-fg ring-2 ring-surface;
+  }
+  .time-axis-label {
+    @apply pointer-events-none font-mono text-[10px] tracking-wide text-fg-4;
+  }
+  /* Só opacidade: o CSS2DRenderer posiciona o rótulo pelo transform do elemento externo */
+  .topic-label > span {
+    display: inline-block;
+    animation: topic-label-in 0.5s ease-out both;
+  }
+  @keyframes topic-label-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .prose-answer p { @apply mb-3 last:mb-0; }
+  .prose-answer ul { @apply mb-3 list-disc space-y-1.5 pl-5 marker:text-fg-4; }
+  .prose-answer ol { @apply mb-3 list-decimal space-y-1.5 pl-5 marker:text-fg-4; }
+  .prose-answer strong { @apply font-medium text-fg; }
+  .prose-answer code { @apply rounded bg-raised px-1 py-0.5 font-mono text-[0.85em]; }
+  .prose-answer a.std-link { @apply text-fg underline decoration-fg-4 underline-offset-2; }
+  .prose-answer a.ts-link {
+    @apply mx-0.5 inline-flex max-w-full items-center gap-1 rounded-md bg-accent/10 px-1.5 py-px align-baseline text-[0.85em] font-medium text-accent no-underline transition-colors hover:bg-accent/20;
+  }
+  .prose-answer .ts-label {
+    @apply max-w-[16rem] truncate;
+  }
+}
+
+/* Modo profundo: o fundo das faíscas (--deep-bg) é desenhado a cada quadro pelo DeepFrame */
+@layer components {
+  .deep-frame::before,
+  .deep-frame::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--deep-bg, none);
+    transition: opacity 0.5s ease;
+  }
+  .deep-frame.deep-frame-hidden::before,
+  .deep-frame.deep-frame-hidden::after {
+    opacity: 0;
+  }
+  .deep-frame::before {
+    z-index: 1;
+    padding: 1px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .deep-frame::after {
+    z-index: -1;
+    filter: blur(16px);
+    opacity: var(--deep-glow, 0.35);
+  }
+
+  .shimmer-text {
+    background: linear-gradient(90deg, var(--color-fg-3) 20%, var(--color-fg) 50%, var(--color-fg-3) 80%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 2.2s linear infinite;
+  }
+  @keyframes shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -150% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shimmer-text { animation: none; }
+  }
+}
+
+.turnstile-card {
+  @apply pointer-events-none fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 translate-y-2 rounded-2xl bg-surface p-2 opacity-0 shadow-2xl ring-1 ring-line-strong transition-all duration-200 sm:bottom-8;
+}
+.turnstile-card.turnstile-card-open {
+  @apply pointer-events-auto translate-y-0 opacity-100;
+}
+
+/* Fundo granulado do Consultar: o grão fica parado; só as manchas onde ele aparece vagam devagar */
+@property --c1x { syntax: '<percentage>'; inherits: false; initial-value: 18%; }
+@property --c1y { syntax: '<percentage>'; inherits: false; initial-value: 28%; }
+@property --c2x { syntax: '<percentage>'; inherits: false; initial-value: 82%; }
+@property --c2y { syntax: '<percentage>'; inherits: false; initial-value: 72%; }
+@property --c3x { syntax: '<percentage>'; inherits: false; initial-value: 55%; }
+@property --c3y { syntax: '<percentage>'; inherits: false; initial-value: 110%; }
+
+.grain-field {
+  position: fixed;
+  inset: -40px;
+  z-index: -20;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.62 0 0 0 0 0.66 0 0 0 1.25 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --clouds:
+    radial-gradient(38% 32% at var(--c1x) var(--c1y), rgb(0 0 0 / 0.75), transparent 70%),
+    radial-gradient(34% 40% at var(--c2x) var(--c2y), rgb(0 0 0 / 0.6), transparent 70%),
+    radial-gradient(45% 30% at var(--c3x) var(--c3y), rgb(0 0 0 / 0.55), transparent 70%);
+  -webkit-mask-image: var(--clouds);
+  mask-image: var(--clouds);
+  animation: grain-drift 46s ease-in-out infinite alternate;
+  transition: opacity 0.9s ease;
+}
+.grain-field.grain-field-hidden {
+  opacity: 0;
+}
+@keyframes grain-drift {
+  0% { --c1x: 18%; --c1y: 28%; --c2x: 82%; --c2y: 72%; --c3x: 55%; --c3y: 110%; }
+  35% { --c1x: 38%; --c1y: 12%; --c2x: 64%; --c2y: 88%; --c3x: 20%; --c3y: 70%; }
+  70% { --c1x: 70%; --c1y: 34%; --c2x: 30%; --c2y: 60%; --c3x: 80%; --c3y: 95%; }
+  100% { --c1x: 52%; --c1y: 58%; --c2x: 12%; --c2y: 30%; --c3x: 44%; --c3y: 18%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain-field { animation: none; }
+}

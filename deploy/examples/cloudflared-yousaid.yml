@@ -1,0 +1,10 @@
+# Copiar para ~/.cloudflared/yousaid.yml.
+# Crie o túnel com "cloudflared tunnel create yousaid" e troque <TUNNEL_ID> pelo ID mostrado.
+# Troque yousaid.example.com pelo hostname que você controla na Cloudflare.
+tunnel: <TUNNEL_ID>
+credentials-file: /home/<USUARIO>/.cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  - hostname: yousaid.example.com
+    service: http://127.0.0.1:3000
+  - service: http_status:404

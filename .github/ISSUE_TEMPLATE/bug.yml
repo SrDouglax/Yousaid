@@ -1,0 +1,29 @@
+name: Bug
+description: Something does not work as it should
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The tag or commit you are using
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Operating system, Node and Python versions, and whether py-embedder runs on GPU or CPU
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The relevant part, without API keys or tokens
+      render: shell

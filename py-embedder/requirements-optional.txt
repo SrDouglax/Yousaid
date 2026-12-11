@@ -1,0 +1,10 @@
+# Recursos opcionais do py-embedder
+#
+# Transcrição de vídeos sem legenda (faster-whisper com o modelo large-v3-turbo, áudio baixado com yt-dlp).
+# O yt-dlp precisa do ffmpeg no PATH. Em GPU, o faster-whisper (CTranslate2) espera o cuBLAS do CUDA 12,
+# que server.py procura em nvidia/cublas/lib dentro do venv.
+faster-whisper
+yt-dlp
+
+# UMAP 3D na GPU: cuML (RAPIDS) num venv separado, py-embedder/.venv-gpu-umap, usado por gpu_umap_worker.py.
+# Veja https://docs.rapids.ai/install para instalar. Sem ele, o py-embedder usa o umap-learn na CPU.

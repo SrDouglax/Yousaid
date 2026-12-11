@@ -1,0 +1,31 @@
+# Dependências e builds
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+
+# Dados indexados (transcrições, vetores, snapshots, filas). Ficam só na máquina de quem usa
+data/
+
+# Python
+py-embedder/.venv/
+py-embedder/.venv-gpu-umap/
+__pycache__/
+*.pyc
+
+# Arquivos locais de deploy, ferramentas e editor
+deploy/local/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# Logs e temporários
+*.log
+*.sqlite
+*.lance
+tmp/

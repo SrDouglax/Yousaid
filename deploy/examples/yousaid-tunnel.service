@@ -1,0 +1,12 @@
+# Serviço de usuário do Cloudflare Tunnel, para expor a porta 3000 sem abri-la na rede
+[Unit]
+Description=yousaid Cloudflare Tunnel
+After=yousaid-server.service network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/cloudflared tunnel --config %h/.cloudflared/yousaid.yml run
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

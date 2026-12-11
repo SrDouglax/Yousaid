@@ -1,0 +1,19 @@
+# py-embedder. Testado com Python 3.14.
+#
+# Instale o PyTorch ANTES, escolhendo o build certo no seletor de https://pytorch.org/get-started/locally/
+#   CPU       pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   NVIDIA    use o comando que o seletor mostra para a sua versão de CUDA
+# Depois instale o resto com  pip install -r requirements.txt
+# Sem GPU tudo funciona, só fica mais lento (embeddings, reranker e UMAP).
+torch>=2.15
+
+fastapi>=0.167
+uvicorn>=0.56
+pydantic>=2.14
+sentence-transformers>=6.3
+numpy>=2.5
+scipy>=1.18
+scikit-learn>=1.10
+umap-learn>=0.6
+lancedb>=0.42
+pyarrow>=26.0
