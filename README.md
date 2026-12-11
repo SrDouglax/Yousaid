@@ -1,5 +1,7 @@
 # Yousaid
 
+[![MIT License](https://img.shields.io/badge/license-MIT-2f81f7)](LICENSE) [![Node.js 24](https://img.shields.io/badge/node-24-3c873a)](docs/running.md) [![TypeScript](https://img.shields.io/badge/typescript-strict-3178c6)](tsconfig.json)
+
 Ask anything about the videos of a YouTube channel and get the answer with the exact minute it was said.
 
 https://github.com/user-attachments/assets/798374d9-b0f1-4e13-b7d4-1577b8c11994
